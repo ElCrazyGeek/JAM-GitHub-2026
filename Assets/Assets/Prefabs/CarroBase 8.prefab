@@ -81,6 +81,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51428057b0535354294aa36a5651be03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  profile: {fileID: 0}
+  indicatorRenderer: {fileID: 0}
+  crashIconObject: {fileID: 0}
+  crashSprite: {fileID: 21300000, guid: fd75b534fbf4d6a4ba1a75873cb9dfb7, type: 3}
   currentWaypoint: {fileID: 0}
   waypointReachDistance: 0.6
   maxSpeed: 8
@@ -92,8 +96,12 @@ MonoBehaviour:
   vehicleLayer:
     serializedVersion: 2
     m_Bits: 8
-  ignoreRedLight: 0
-  ignoreYellowLight: 1
+  stopLineMargin: 3
+  overtakeTriggerRange: 30
+  crashDuration: 15
+  spawnGraceTime: 1
+  hazardBlinkInterval: 0.4
+  brakeLightMultiplier: 2
 --- !u!65 &5459070181671954536
 BoxCollider:
   m_ObjectHideFlags: 0

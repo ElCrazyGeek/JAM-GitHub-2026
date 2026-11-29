@@ -14,6 +14,8 @@ public class VehicleAI : MonoBehaviour
     [Header("Perfil de Conductor")]
     public DriverProfile profile;
     public Renderer indicatorRenderer;
+    public GameObject crashIconObject;
+    public Sprite crashSprite; // Arrastra aquí la imagen 'Choque' una sola vez// Arrastra aquí el hijo 'IconoChoque'
 
     [Header("Ruta")]
     public Waypoint currentWaypoint;
@@ -41,6 +43,8 @@ public class VehicleAI : MonoBehaviour
 
     [Header("Luces")]
     public float brakeLightMultiplier = 2f;
+
+
 
     public float CurrentSpeed => currentSpeed;
     public DriveState State => state;
@@ -120,6 +124,36 @@ public class VehicleAI : MonoBehaviour
                 hazardLights.Add(l);
             }
         }
+
+        if (crashIconObject == null)
+        {
+            Transform c = FindChildRecursive(transform, "IconoChoque");
+            if (c != null) crashIconObject = c.gameObject;
+        }
+        if (crashIconObject != null)
+            crashIconObject.SetActive(false);
+
+        if (crashIconObject == null && crashSprite != null)
+        {
+            crashIconObject = new GameObject("IconoChoque");
+            crashIconObject.transform.SetParent(transform);
+            crashIconObject.transform.localPosition = new Vector3(0f, 3.2f, 0f);
+            crashIconObject.transform.localScale = new Vector3(0.6f, 0.6f, 1f);
+
+            SpriteRenderer sr = crashIconObject.AddComponent<SpriteRenderer>();
+            sr.sprite = crashSprite;
+            crashIconObject.SetActive(false);
+        }
+
+        if (currentWaypoint == null)
+        {
+            if (GameManager.Instance != null)
+                GameManager.Instance.RegisterSafeExit();
+
+            // Llegó al final del carril: destruir o devolver al pool
+            Destroy(gameObject);
+            return;
+        }
     }
 
     private void Start()
@@ -154,7 +188,14 @@ public class VehicleAI : MonoBehaviour
 
     private void Update()
     {
-        if (state == DriveState.Crashed || profile == null)
+        if (state == DriveState.Crashed)
+        {
+            if (crashIconObject != null && Camera.main != null)
+                crashIconObject.transform.rotation = Camera.main.transform.rotation;
+            return;
+        }
+
+        if (profile == null)
             return;
 
         if (currentWaypoint == null)
@@ -540,6 +581,12 @@ public class VehicleAI : MonoBehaviour
         if (v == null || v == this) return;
         if (Time.time - spawnTime < spawnGraceTime || Time.time - v.spawnTime < v.spawnGraceTime) return;
 
+        if (state != DriveState.Crashed && v.state != DriveState.Crashed)
+        {
+            if (GameManager.Instance != null)
+                GameManager.Instance.RegisterCrash();
+        }
+
         Crash();
         v.Crash();
     }
@@ -550,6 +597,12 @@ public class VehicleAI : MonoBehaviour
 
         state = DriveState.Crashed;
         currentSpeed = 0f;
+
+        if (indicatorRenderer != null)
+            indicatorRenderer.gameObject.SetActive(false);
+        if (crashIconObject != null)
+            crashIconObject.SetActive(true);
+
         if (!ActiveAccidents.Contains(this)) ActiveAccidents.Add(this);
         StartCoroutine(CrashRoutine());
     }
