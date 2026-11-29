@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbda6fc9be7f4340a2f6d7342f12c7e2, type: 3}
+  m_Name: Responsable
+  m_EditorClassIdentifier: 
+  type: 1
+  indicatorColor: {r: 0, g: 1, b: 0, a: 1}
+  speedMultiplier: 1
+  acceleration: 9
+  brakeDeceleration: 18
+  turnSpeed: 6
+  turnSlowdown: 0.75
+  reactionTime: 0.3
+  greenStartDelay: 0
+  followDistance: 7
+  progressiveBraking: 1
+  ignoresVehiclesAhead: 0
+  stopsOnYellow: 1
+  yellowSafeStop: 1
+  redLightRunChance: 0
+  watchesRear: 1
+  rearDetectionDistance: 10
+  fastRearSpeedDelta: 3
+  rearReaction: 1
+  suddenBrakeChancePerSec: 0
+  suddenBrakeDuration: 0.6
+  distractionChancePerSec: 0
+  distractionDuration: 0.8
+  swerveAmplitude: 1.2
+  overtakesOnYellow: 0
+  minCarsToOvertake: 2
+  overtakeLateralOffset: 3.5
+  overtakeSpeedBoost: 1.4
+  fleesAccidents: 0
+  fleeRadius: 20
+  fleeSpeedBoost: 1.5
