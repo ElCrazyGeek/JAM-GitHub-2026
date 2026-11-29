@@ -67,9 +67,9 @@ public class VehicleAI : MonoBehaviour
     private bool perceivedObstacle;
     private float rawChangeTime;
 
-    private TrafficLight stoppingForLight;
-    private TrafficLight committedLight;
-    private TrafficLight redRolledLight;
+    private LucesSemaforo stoppingForLight;
+    private LucesSemaforo committedLight;
+    private LucesSemaforo redRolledLight;
     private bool runsThisRed;
 
     private Waypoint overtakeLine;
@@ -309,14 +309,14 @@ public class VehicleAI : MonoBehaviour
 
     private bool CheckTrafficLight()
     {
-        TrafficLight light = currentWaypoint.trafficLight;
+        LucesSemaforo light = currentWaypoint.trafficLight;
         if (light == null)
             return false;
 
         if (state == DriveState.Overtaking || state == DriveState.Fleeing)
             return false;
 
-        if (light.currentState == TrafficLight.LightState.Green)
+        if (light.currentState == LucesSemaforo.LightState.Green)
         {
             stoppingForLight = null;
             committedLight = null;
@@ -336,7 +336,7 @@ public class VehicleAI : MonoBehaviour
         if (distToLine > triggerDist)
             return false;
 
-        if (light.currentState == TrafficLight.LightState.Red)
+        if (light.currentState == LucesSemaforo.LightState.Red)
         {
             if (redRolledLight != light)
             {
@@ -490,8 +490,8 @@ public class VehicleAI : MonoBehaviour
         if (!profile.overtakesOnYellow || state != DriveState.Driving)
             return;
 
-        TrafficLight light = currentWaypoint.trafficLight;
-        if (light == null || light.currentState != TrafficLight.LightState.Yellow)
+        LucesSemaforo light = currentWaypoint.trafficLight;
+        if (light == null || light.currentState != LucesSemaforo.LightState.Yellow)
             return;
 
         float distToLine = FlatDistance(transform.position, currentWaypoint.transform.position);
