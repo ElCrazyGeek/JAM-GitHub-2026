@@ -267,7 +267,7 @@ MonoBehaviour:
   greenBulb: {fileID: 0}
   yellowBulb: {fileID: 0}
   redBulb: {fileID: 0}
-  roadLineRenderer: {fileID: 0}
+  roadLineRenderer: {fileID: 1293761507}
   yellowDuration: 1.5
 --- !u!114 &8583200
 MonoBehaviour:
@@ -621,7 +621,7 @@ MonoBehaviour:
   greenBulb: {fileID: 0}
   yellowBulb: {fileID: 0}
   redBulb: {fileID: 0}
-  roadLineRenderer: {fileID: 0}
+  roadLineRenderer: {fileID: 1172716249}
   yellowDuration: 1.5
 --- !u!114 &258619423
 MonoBehaviour:
@@ -1835,7 +1835,7 @@ MonoBehaviour:
   greenBulb: {fileID: 0}
   yellowBulb: {fileID: 0}
   redBulb: {fileID: 0}
-  roadLineRenderer: {fileID: 0}
+  roadLineRenderer: {fileID: 950841479}
   yellowDuration: 1.5
 --- !u!1 &814469907
 GameObject:
@@ -3626,7 +3626,7 @@ MonoBehaviour:
   greenBulb: {fileID: 0}
   yellowBulb: {fileID: 0}
   redBulb: {fileID: 0}
-  roadLineRenderer: {fileID: 0}
+  roadLineRenderer: {fileID: 1346824434}
   yellowDuration: 1.5
 --- !u!114 &2060408338
 MonoBehaviour:
