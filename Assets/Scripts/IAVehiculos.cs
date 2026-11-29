@@ -145,15 +145,6 @@ public class VehicleAI : MonoBehaviour
             crashIconObject.SetActive(false);
         }
 
-        if (currentWaypoint == null)
-        {
-            if (GameManager.Instance != null)
-                GameManager.Instance.RegisterSafeExit();
-
-            // Llegó al final del carril: destruir o devolver al pool
-            Destroy(gameObject);
-            return;
-        }
     }
 
     private void Start()
