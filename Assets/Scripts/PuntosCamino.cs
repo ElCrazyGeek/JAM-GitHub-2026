@@ -12,7 +12,7 @@ public class Waypoint : MonoBehaviour
     public List<Waypoint> nextWaypoints = new List<Waypoint>();
 
     [Header("Control de Semáforo (Opcional)")]
-    public TrafficLight trafficLight;
+    public LucesSemaforo trafficLight;
 
     public Waypoint GetNextWaypoint(bool allowTurns = true)
     {

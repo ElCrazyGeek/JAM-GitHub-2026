@@ -1,30 +1,58 @@
+using System.Collections;
 using UnityEngine;
 
-public class TrafficLight : MonoBehaviour
+public class LucesSemaforo : MonoBehaviour
 {
     public enum LightState { Green, Yellow, Red }
     public LightState currentState = LightState.Red;
 
-    [Header("Luces Visuales (Opcional)")]
-    public Renderer greenBulb;
-    public Renderer yellowBulb;
-    public Renderer redBulb;
+    [Header("Luces del Poste (Spot Lights)")]
+    public Light greenBulb;
+    public Light yellowBulb;
+    public Light redBulb;
+
+    [Header("Línea Interactiva en el Suelo")]
+    public Renderer roadLineRenderer;
+
+    [Header("Duración del Preventivo")]
+    public float yellowDuration = 1.5f;
+
+    private Coroutine transitionCoroutine;
 
     private void Start()
     {
         UpdateVisuals();
     }
 
-    // Cambia de estado al hacer clic sobre el semáforo (requiere un Collider)
-    private void OnMouseDown()
+    public void ToggleLight()
     {
-        CycleState();
+        if (transitionCoroutine != null)
+        {
+            StopCoroutine(transitionCoroutine);
+            transitionCoroutine = null;
+        }
+
+        if (currentState == LightState.Green)
+        {
+            transitionCoroutine = StartCoroutine(GreenToRedRoutine());
+        }
+        else if (currentState == LightState.Red)
+        {
+            currentState = LightState.Green;
+            UpdateVisuals();
+        }
     }
 
-    public void CycleState()
+    private IEnumerator GreenToRedRoutine()
     {
-        currentState = (LightState)(((int)currentState + 1) % 3);
+        currentState = LightState.Yellow;
         UpdateVisuals();
+
+        yield return new WaitForSeconds(yellowDuration);
+
+        currentState = LightState.Red;
+        UpdateVisuals();
+        transitionCoroutine = null;
     }
 
     public bool CanPass(bool ignoreYellow)
@@ -36,8 +64,15 @@ public class TrafficLight : MonoBehaviour
 
     private void UpdateVisuals()
     {
-        if (greenBulb != null) greenBulb.material.color = currentState == LightState.Green ? Color.green : Color.gray;
-        if (yellowBulb != null) yellowBulb.material.color = currentState == LightState.Yellow ? Color.yellow : Color.gray;
-        if (redBulb != null) redBulb.material.color = currentState == LightState.Red ? Color.red : Color.gray;
+        if (greenBulb != null) greenBulb.enabled = (currentState == LightState.Green);
+        if (yellowBulb != null) yellowBulb.enabled = (currentState == LightState.Yellow);
+        if (redBulb != null) redBulb.enabled = (currentState == LightState.Red);
+
+        if (roadLineRenderer != null)
+        {
+            Color lineColor = currentState == LightState.Green ? Color.green :
+                              currentState == LightState.Yellow ? Color.yellow : Color.red;
+            roadLineRenderer.material.color = lineColor;
+        }
     }
 }
