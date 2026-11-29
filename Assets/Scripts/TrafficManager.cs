@@ -4,6 +4,16 @@ using UnityEngine;
 
 public class TrafficSpawner : MonoBehaviour
 {
+    [System.Serializable]
+    public class WeightedProfile
+    {
+        public DriverProfile profile;
+        [Min(0f)] public float weight = 1f;
+    }
+
+    [Header("Perfiles de Conductor")]
+    public List<WeightedProfile> driverProfiles = new List<WeightedProfile>();
+
     [Header("Configuración de Vehículos")]
     [Tooltip("Arrastra aquí todos tus prefabs de carros (Mazda, Pickup, etc.)")]
     public List<GameObject> vehiclePrefabs = new List<GameObject>();
@@ -29,7 +39,33 @@ public class TrafficSpawner : MonoBehaviour
             return;
         }
 
+        if (driverProfiles.Count == 0)
+        {
+            driverProfiles.Add(new WeightedProfile { profile = DriverProfile.CreatePreset(DriverType.Responsable), weight = 40f });
+            driverProfiles.Add(new WeightedProfile { profile = DriverProfile.CreatePreset(DriverType.Caotico), weight = 20f });
+            driverProfiles.Add(new WeightedProfile { profile = DriverProfile.CreatePreset(DriverType.Inseguro), weight = 20f });
+            driverProfiles.Add(new WeightedProfile { profile = DriverProfile.CreatePreset(DriverType.Lento), weight = 20f });
+        }
+
         StartCoroutine(SpawnRoutine());
+    }
+
+    private DriverProfile PickProfile()
+    {
+        float total = 0f;
+        foreach (var wp in driverProfiles)
+            if (wp.profile != null) total += wp.weight;
+
+        if (total <= 0f) return null;
+
+        float roll = Random.value * total;
+        foreach (var wp in driverProfiles)
+        {
+            if (wp.profile == null) continue;
+            roll -= wp.weight;
+            if (roll <= 0f) return wp.profile;
+        }
+        return null;
     }
 
     private IEnumerator SpawnRoutine()
@@ -81,6 +117,7 @@ public class TrafficSpawner : MonoBehaviour
         if (carAI != null)
         {
             carAI.currentWaypoint = nextPoint != null ? nextPoint : chosenSpawn;
+            carAI.ApplyProfile(PickProfile());
         }
     }
 

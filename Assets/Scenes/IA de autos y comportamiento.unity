@@ -1687,6 +1687,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 107319c6755ec09439ada4298ba22b0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  driverProfiles:
+  - profile: {fileID: 11400000, guid: 2be200bb57d2498f9d13e9012121e82c, type: 2}
+    weight: 40
+  - profile: {fileID: 11400000, guid: 398e96a46ebd432b857d770c00fef9e0, type: 2}
+    weight: 20
+  - profile: {fileID: 11400000, guid: 7ef21001aed444ef808612ed530639ff, type: 2}
+    weight: 20
+  - profile: {fileID: 11400000, guid: cf5ed85fdcd44046bb6acdfc346800b3, type: 2}
+    weight: 20
   vehiclePrefabs:
   - {fileID: 1692980969742125806, guid: 6ec245aad66c0c543a3a702f9cb7b5ef, type: 3}
   spawnWaypoints:
@@ -1699,7 +1708,7 @@ MonoBehaviour:
   spawnCheckRadius: 3.5
   vehicleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
 --- !u!4 &725001014
 Transform:
   m_ObjectHideFlags: 0

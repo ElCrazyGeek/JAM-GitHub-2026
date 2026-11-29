@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbda6fc9be7f4340a2f6d7342f12c7e2, type: 3}
+  m_Name: Caotico
+  m_EditorClassIdentifier: 
+  type: 0
+  indicatorColor: {r: 1, g: 0, b: 0, a: 1}
+  speedMultiplier: 1.3
+  acceleration: 14
+  brakeDeceleration: 24
+  turnSpeed: 8
+  turnSlowdown: 1
+  reactionTime: 0.15
+  greenStartDelay: 0
+  followDistance: 3
+  progressiveBraking: 0
+  ignoresVehiclesAhead: 0
+  stopsOnYellow: 0
+  yellowSafeStop: 1
+  redLightRunChance: 0.25
+  watchesRear: 0
+  rearDetectionDistance: 10
+  fastRearSpeedDelta: 3
+  rearReaction: 0
+  suddenBrakeChancePerSec: 0
+  suddenBrakeDuration: 0.6
+  distractionChancePerSec: 0
+  distractionDuration: 0.8
+  swerveAmplitude: 1.2
+  overtakesOnYellow: 1
+  minCarsToOvertake: 2
+  overtakeLateralOffset: 3.5
+  overtakeSpeedBoost: 1.4
+  fleesAccidents: 1
+  fleeRadius: 20
+  fleeSpeedBoost: 1.5
