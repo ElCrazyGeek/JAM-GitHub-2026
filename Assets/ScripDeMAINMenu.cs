@@ -6,6 +6,7 @@ public class ScripDeMAINMenu : MonoBehaviour
     [Header("Configuración de Escena")]
     [Tooltip("Nombre exacto de la escena del cruce (deja vacío para usar buildIndex + 1)")]
     public string gameSceneName = "";
+    public CanvasFade canvasFade;
 
     private void Start()
     {
@@ -18,16 +19,19 @@ public class ScripDeMAINMenu : MonoBehaviour
 
     public void Jugar()
     {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
+        int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
 
-        if (!string.IsNullOrEmpty(gameSceneName))
+        if (canvasFade != null)
         {
-            SceneManager.LoadScene(gameSceneName);
+            if (!string.IsNullOrEmpty(gameSceneName))
+                canvasFade.FadeToSceneByName(gameSceneName);
+            else
+                canvasFade.FadeToSceneByIndex(nextIndex);
         }
         else
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nextIndex);
         }
     }
 

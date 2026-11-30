@@ -52,7 +52,8 @@ public class CameraSwitcher : MonoBehaviour
 
     private void Update()
     {
-        if (cameras.Count == 0) return;
+        // Bloquear cambio de cámara con Shift y giro con el mouse si el juego está pausado o terminado
+        if (Time.timeScale == 0f || cameras.Count == 0) return;
 
         // 1. Cambiar de cámara con Shift
         if (Input.GetKeyDown(switchKey))

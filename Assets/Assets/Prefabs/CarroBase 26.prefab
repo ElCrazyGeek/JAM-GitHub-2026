@@ -168,10 +168,14 @@ MonoBehaviour:
   minEnginePitch: 0.85
   maxEnginePitch: 1.65
   engineVolume: 0.312
-  brakeScreechClip: {fileID: 8300000, guid: 60a46be080a221e46ba789cab69ecf45, type: 3}
+  brakeScreechClip: {fileID: 8300000, guid: d36bd2df37991d84abf129408364cfbe, type: 3}
   hornClips:
   - {fileID: 8300000, guid: 0e01c8fffb2cdfd459f221b76ddf0d90, type: 3}
-  - {fileID: 8300000, guid: e8e51955b0d50144c9087161f741baff, type: 3}
+  - {fileID: 8300000, guid: 3a99a33a3814155409bfdc33f7b12ba7, type: 3}
+  - {fileID: 8300000, guid: c3f2bd17a158ef945bafd73d32c88144, type: 3}
+  - {fileID: 8300000, guid: 00f554454cc7a574ba1e55ad961b8a91, type: 3}
+  - {fileID: 8300000, guid: 1b09dedc16db1964aaf40614c4a8b93a, type: 3}
+  - {fileID: 8300000, guid: 5411e756341d61b4bbd459f8fad67223, type: 3}
   crashImpactClips:
   - {fileID: 8300000, guid: 6f09b004b72d03c419f0364e5074f7f9, type: 3}
   - {fileID: 8300000, guid: 3c884cc3af10a8c418ebee927b4a7c7b, type: 3}

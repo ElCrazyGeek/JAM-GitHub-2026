@@ -7,12 +7,19 @@ public class ExitZoneTrigger : MonoBehaviour
         VehicleAI car = other.GetComponentInParent<VehicleAI>();
         if (car == null) return;
 
-        // Desactiva el collider del carro al instante para evitar doble conteo
         other.enabled = false;
 
         if (!car.IsCrashed && GameManager.Instance != null)
         {
-            GameManager.Instance.RegisterSafeExit();
+            int gained = GameManager.Instance.RegisterSafeExit();
+            if (gained > 0)
+            {
+                GameManager.Instance.SpawnFloatingText(
+                    car.transform.position,
+                    $"+{gained}",
+                    GameManager.Instance.scoreGlowColor
+                );
+            }
         }
 
         Destroy(car.gameObject);

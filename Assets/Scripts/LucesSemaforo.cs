@@ -26,6 +26,10 @@ public class LucesSemaforo : MonoBehaviour
 
     public void ToggleLight()
     {
+        // Si ya está cambiando a rojo (en amarillo), ignorar clics extra para no cancelar el temporizador
+        if (currentState == LightState.Yellow)
+            return;
+
         if (transitionCoroutine != null)
         {
             StopCoroutine(transitionCoroutine);

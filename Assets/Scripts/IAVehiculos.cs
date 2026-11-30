@@ -32,9 +32,18 @@ public class VehicleAI : MonoBehaviour
     public float detectionDistance = 4.5f;
     public LayerMask vehicleLayer; // Capa asignada a todos los vehículos
 
-    [Header("Semáforo")]
+    [Header("Semáforo y Paciencia")]
     public float stopLineMargin = 3f;
     public float overtakeTriggerRange = 30f;
+    public float waitStepInterval = 4f;     // Cada cuántos segundos cobra multa (4s)
+    public float maxPatienceTime = 32f;     // A los 32s se harta y se pasa el rojo
+
+    private float totalWaitTime = 0f;
+    private int waitPenaltyStep = 0;
+    private bool patienceSnapped = false;
+    private bool hornTriggeredByWait = false;
+    private bool tantrumTriggeredByWait = false;
+
 
     [Header("Choques")]
     public float crashDuration = 15f;
@@ -43,6 +52,7 @@ public class VehicleAI : MonoBehaviour
 
     [Header("Luces")]
     public float brakeLightMultiplier = 2f;
+
 
 
 
@@ -89,11 +99,13 @@ public class VehicleAI : MonoBehaviour
     private readonly List<Light> hazardLights = new List<Light>();
 
     private Vector3 rearLocalPoint;
+    private VehicleAudio vehicleAudio;
 
     private void Awake()
     {
         spawnTime = Time.time;
         segmentStart = transform.position;
+        vehicleAudio = GetComponent<VehicleAudio>();
 
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
@@ -191,7 +203,6 @@ public class VehicleAI : MonoBehaviour
 
         if (currentWaypoint == null)
         {
-            // Llegó al final del carril: destruir o devolver al pool
             Destroy(gameObject);
             return;
         }
@@ -247,6 +258,53 @@ public class VehicleAI : MonoBehaviour
         UpdateLateralOffset();
         MoveTowardsWaypoint();
         UpdateBrakeLights(targetSpeed < currentSpeed - 0.05f || currentSpeed < 0.1f);
+
+        // --- Temporizador de paciencia, cláxon (8s), discusión (12s) y ruptura de rojo (32s) ---
+        if (currentSpeed < 0.3f && currentWaypoint != null && !patienceSnapped)
+        {
+            totalWaitTime += Time.deltaTime;
+
+            // A los 8 segundos: tocar cláxon de impaciencia
+            if (!hornTriggeredByWait && totalWaitTime >= 8f)
+            {
+                hornTriggeredByWait = true;
+                if (vehicleAudio != null) vehicleAudio.TryPlayHorn();
+            }
+
+            // A los 12 segundos: discusión acelerada + onomatopeya encima del coche
+            if (!tantrumTriggeredByWait && totalWaitTime >= 12f)
+            {
+                tantrumTriggeredByWait = true;
+                if (vehicleAudio != null) vehicleAudio.TriggerWaitTantrum();
+            }
+
+            int expectedStep = Mathf.FloorToInt(totalWaitTime / waitStepInterval);
+
+            if (expectedStep > waitPenaltyStep)
+            {
+                waitPenaltyStep = expectedStep;
+                // Escalón 1 (4s) = 2 pts, Escalón 2 (8s) = 4 pts, ..., Escalón 8 (32s) = 16 pts
+                int penalty = waitPenaltyStep * (GameManager.Instance != null ? GameManager.Instance.waitPenalty : 2);
+
+                if (totalWaitTime >= maxPatienceTime)
+                {
+                    patienceSnapped = true;
+                    stoppingForLight = null;
+                    if (vehicleAudio != null) vehicleAudio.TryPlayHorn();
+                }
+
+                if (GameManager.Instance != null)
+                    GameManager.Instance.RegisterWaitPenalty(transform.position, penalty, patienceSnapped);
+            }
+        }
+        else if (currentSpeed >= 1.5f && !patienceSnapped)
+        {
+            // Reinicia su paciencia y alertas si logra avanzar de verdad
+            totalWaitTime = 0f;
+            waitPenaltyStep = 0;
+            hornTriggeredByWait = false;
+            tantrumTriggeredByWait = false;
+        }
     }
 
     // ------------------------------------------------------------------
@@ -344,6 +402,9 @@ public class VehicleAI : MonoBehaviour
         LucesSemaforo light = currentWaypoint.trafficLight;
         if (light == null)
             return false;
+
+        if (patienceSnapped)
+            return false; // Se le acabó la paciencia a los 32s: ignora el rojo y arranca
 
         if (state == DriveState.Overtaking || state == DriveState.Fleeing)
             return false;
@@ -575,7 +636,15 @@ public class VehicleAI : MonoBehaviour
         if (state != DriveState.Crashed && v.state != DriveState.Crashed)
         {
             if (GameManager.Instance != null)
-                GameManager.Instance.RegisterCrash();
+            {
+                int actualPenalty = GameManager.Instance.RegisterCrash();
+                Vector3 impactPos = (transform.position + v.transform.position) * 0.5f;
+                GameManager.Instance.SpawnFloatingText(
+                    impactPos,
+                    $"¡CHOQUE! -{actualPenalty}",
+                    GameManager.Instance.crashGlowColor
+                );
+            }
         }
 
         Crash();

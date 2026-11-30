@@ -205,4 +205,39 @@ public class VehicleAudio : MonoBehaviour
         if (activeOnomatopoeia != null)
             Destroy(activeOnomatopoeia);
     }
+
+    public void TryPlayHorn()
+    {
+        if (crashTriggered || hornClips == null || hornClips.Count == 0 || sfxSource == null)
+            return;
+
+        AudioClip horn = hornClips[Random.Range(0, hornClips.Count)];
+        if (horn != null)
+        {
+            sfxSource.outputAudioMixerGroup = carSfxGroup;
+            sfxSource.pitch = Random.Range(0.92f, 1.08f);
+            sfxSource.PlayOneShot(horn, 0.85f);
+        }
+    }
+
+    public void TriggerWaitTantrum()
+    {
+        if (crashTriggered) return;
+
+        if (fastArgumentClips != null && fastArgumentClips.Count > 0 && sfxSource != null)
+        {
+            AudioClip arg = fastArgumentClips[Random.Range(0, fastArgumentClips.Count)];
+            if (arg != null)
+            {
+                sfxSource.outputAudioMixerGroup = carSfxGroup;
+                sfxSource.pitch = argumentPitch;
+                sfxSource.PlayOneShot(arg, 0.9f);
+            }
+        }
+
+        if (activeOnomatopoeia == null && onomatopoeiaSprites != null && onomatopoeiaSprites.Count > 0)
+        {
+            StartCoroutine(ShowOnomatopoeiaRoutine());
+        }
+    }
 }
