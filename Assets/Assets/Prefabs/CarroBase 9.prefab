@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 5459070181671954536}
   - component: {fileID: 204895963375919164}
   - component: {fileID: -5680682337136515162}
+  - component: {fileID: -3894416129889209617}
   m_Layer: 3
   m_Name: CarroBase 9
   m_TagString: Untagged
@@ -98,6 +99,8 @@ MonoBehaviour:
     m_Bits: 8
   stopLineMargin: 3
   overtakeTriggerRange: 30
+  waitStepInterval: 4
+  maxPatienceTime: 32
   crashDuration: 15
   spawnGraceTime: 1
   hazardBlinkInterval: 0.4
@@ -176,6 +179,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 00f554454cc7a574ba1e55ad961b8a91, type: 3}
   - {fileID: 8300000, guid: 1b09dedc16db1964aaf40614c4a8b93a, type: 3}
   - {fileID: 8300000, guid: 5411e756341d61b4bbd459f8fad67223, type: 3}
+  - {fileID: 8300000, guid: e8e51955b0d50144c9087161f741baff, type: 3}
   crashImpactClips:
   - {fileID: 8300000, guid: 6f09b004b72d03c419f0364e5074f7f9, type: 3}
   - {fileID: 8300000, guid: 3c884cc3af10a8c418ebee927b4a7c7b, type: 3}
@@ -187,6 +191,43 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e155ccbc82535f7408608e134daba445, type: 3}
   onomatopoeiaOffset: {x: 1, y: 4.2, z: 1.5}
   onomatopoeiaDuration: 2.5
+--- !u!114 &-3894416129889209617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692980969742125806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa95e3f277e9f641980b8cee1f07e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  genres:
+  - genreName: Cumbias / Sonidero
+    esApto: 0
+    tracks: []
+  - genreName: Pop / Rock
+    esApto: 0
+    tracks: []
+  - genreName: Corridos / Banda
+    esApto: 0
+    tracks: []
+  - genreName: "Baladas / Cl\xE1sicos"
+    esApto: 1
+    tracks:
+    - {fileID: 8300000, guid: 3ea56f59a0f7c814d8a1b9db7c8f08e9, type: 3}
+    - {fileID: 8300000, guid: 179dd9268a429224da5f0144b171df61, type: 3}
+    - {fileID: 8300000, guid: ff4a79e59b496d24ab678359b35706c5, type: 3}
+    - {fileID: 8300000, guid: 8ddfda45fbb0c3e478cec3aa12d46ff4, type: 3}
+    - {fileID: 8300000, guid: b0ef9cb1a6d94494cba4d8e2e745bf64, type: 3}
+  baseVolume: 0.326
+  carRadiosGroup: {fileID: -8526515478694764868, guid: 83405524150e90247b46ffc5ac69866f, type: 2}
+  minDistance: 3.5
+  maxDistance: 22
+  muffledCutoffFreq: 650
+  clearCutoffFreq: 18000
+  filterTransitionSpeed: 6
 --- !u!1 &6298560651932033447
 GameObject:
   m_ObjectHideFlags: 0

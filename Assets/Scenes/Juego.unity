@@ -3244,7 +3244,6 @@ GameObject:
   m_Component:
   - component: {fileID: 705410656}
   - component: {fileID: 705410655}
-  - component: {fileID: 705410654}
   m_Layer: 0
   m_Name: Camara Directa
   m_TagString: Untagged
@@ -3252,14 +3251,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &705410654
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 705410653}
-  m_Enabled: 1
 --- !u!20 &705410655
 Camera:
   m_ObjectHideFlags: 0
@@ -6607,7 +6598,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1324877422}
   - component: {fileID: 1324877421}
-  - component: {fileID: 1324877420}
   m_Layer: 0
   m_Name: Camara Perspectiva
   m_TagString: Untagged
@@ -6615,14 +6605,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1324877420
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324877419}
-  m_Enabled: 1
 --- !u!20 &1324877421
 Camera:
   m_ObjectHideFlags: 0

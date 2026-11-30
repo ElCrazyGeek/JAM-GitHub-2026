@@ -5,21 +5,36 @@ using UnityEngine.Audio;
 [RequireComponent(typeof(VehicleAI))]
 public class VehicleRadio : MonoBehaviour
 {
-    [Header("Canciones de este Modelo de Auto")]
-    [Tooltip("Arrastra aquí los AudioClips que puede tocar este auto")]
-    public List<AudioClip> tracks = new List<AudioClip>();
+    [System.Serializable]
+    public class RadioGenrePool
+    {
+        public string genreName = "Cumbias";
+        [Tooltip("Marca esta casilla si este modelo de auto puede reproducir este género")]
+        public bool esApto = true;
+        public List<AudioClip> tracks = new List<AudioClip>();
+    }
+
+    [Header("Géneros Disponibles para este Auto")]
+    [Tooltip("Crea tus géneros (Cumbias, Rock, Corridos, Pop...) y marca cuáles son aptos para este vehículo")]
+    public List<RadioGenrePool> genres = new List<RadioGenrePool>()
+    {
+        new RadioGenrePool { genreName = "Cumbias / Sonidero", esApto = true },
+        new RadioGenrePool { genreName = "Pop / Rock", esApto = true },
+        new RadioGenrePool { genreName = "Corridos / Banda", esApto = false },
+        new RadioGenrePool { genreName = "Baladas / Clásicos", esApto = false }
+    };
+
+    [Header("Mezcla y Volumen")]
     [Range(0f, 1f)] public float baseVolume = 0.65f;
     public AudioMixerGroup carRadiosGroup; // Arrastra 'CarRadios' de MainMixer
 
     [Header("Audio Espacial 3D")]
-    public float minDistance = 3.5f;
+    public float minDistance = 2.5f;
     public float maxDistance = 22f;
 
     [Header("Filtro de Ventanilla Cerrada (Low-Pass)")]
-    [Tooltip("Frecuencia cuando el auto está lejos o detenido (solo retumba el bajo)")]
-    public float muffledCutoffFreq = 650f;
-    [Tooltip("Frecuencia cuando pasa cerca a velocidad normal")]
-    public float clearCutoffFreq = 18000f;
+    public float muffledCutoffFreq = 5500f;
+    public float clearCutoffFreq = 22000f;
     public float filterTransitionSpeed = 6f;
 
     private VehicleAI ai;
@@ -46,10 +61,23 @@ public class VehicleRadio : MonoBehaviour
 
     private void Start()
     {
-        if (tracks == null || tracks.Count == 0)
+        if (genres == null || genres.Count == 0)
             return;
 
-        AudioClip chosenTrack = tracks[Random.Range(0, tracks.Count)];
+        // 1. Filtrar solo los géneros marcados como aptos (esApto == true) que tengan canciones
+        List<RadioGenrePool> allowedGenres = new List<RadioGenrePool>();
+        foreach (var g in genres)
+        {
+            if (g != null && g.esApto && g.tracks != null && g.tracks.Count > 0)
+                allowedGenres.Add(g);
+        }
+
+        if (allowedGenres.Count == 0)
+            return;
+
+        // 2. Elegir un género apto al azar y luego una canción al azar de ese género
+        RadioGenrePool chosenGenre = allowedGenres[Random.Range(0, allowedGenres.Count)];
+        AudioClip chosenTrack = chosenGenre.tracks[Random.Range(0, chosenGenre.tracks.Count)];
         if (chosenTrack == null) return;
 
         radioSource.clip = chosenTrack;

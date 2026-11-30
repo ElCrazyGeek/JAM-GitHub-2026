@@ -99,7 +99,9 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 07d65924514dcd84b9f80ed1298fdd81
   m_FloatValues:
-    134cf996370947246998111e04fdd202: -3
+    a93f40205722f764f8786b427225e15d: -10.973566
+    134cf996370947246998111e04fdd202: -3.2527785
+    376d4edc7582def4599aadb35fcaeda6: 0.092742294
   m_TransitionOverrides: {}
 --- !u!243 &-5389664638561839955
 AudioMixerGroupController:
@@ -177,7 +179,7 @@ AudioMixerController:
     - 56139f269f36f2841a75cd0be18d7da9
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: -5923742253993630061}
+  m_TargetSnapshot: {fileID: 8903033417709085175}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -288,6 +290,10 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 6756048ac5ffc484fb994a820093adfe
   m_FloatValues:
-    2e39f4b3330f972449ce9180a6c033eb: -5
-    376d4edc7582def4599aadb35fcaeda6: -8
+    a93f40205722f764f8786b427225e15d: -10.55297
+    18ff7471a9bcb9f4c90371879c7bfc6e: -2.1789207
+    2e39f4b3330f972449ce9180a6c033eb: -0.16386645
+    134cf996370947246998111e04fdd202: -5.7224774
+    376d4edc7582def4599aadb35fcaeda6: -10.35982
+    a28d5a8ddfb0ecf469f44254195c5679: -2.4012737
   m_TransitionOverrides: {}
