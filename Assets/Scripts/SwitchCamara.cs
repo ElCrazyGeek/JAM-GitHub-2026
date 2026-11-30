@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class CameraSwitcher : MonoBehaviour
 {
@@ -17,6 +18,11 @@ public class CameraSwitcher : MonoBehaviour
     [Tooltip("Si está activo, gira según la posición del cursor en pantalla sin necesidad de hacer clic")]
     public bool followCursorPosition = true;
     public float dragSensitivity = 0.2f;
+
+    [Header("Audio Mixer Snapshots")]
+    public AudioMixerSnapshot aerialSnapshot; // Arrastra 'VistaAerea'
+    public AudioMixerSnapshot streetSnapshot; // Arrastra 'NivelCalle'
+    public float audioTransitionTime = 0.35f;
 
     private int currentCameraIndex = 0;
     private float[] initialYRotations;
@@ -104,6 +110,12 @@ public class CameraSwitcher : MonoBehaviour
                 listener.enabled = isSelected;
             }
         }
+
+        // Cambiar mezcla de audio una sola vez según la cámara activa
+        if (index == 0 && aerialSnapshot != null)
+            aerialSnapshot.TransitionTo(audioTransitionTime);
+        else if (index != 0 && streetSnapshot != null)
+            streetSnapshot.TransitionTo(audioTransitionTime);
 
         // Reiniciar el desplazamiento al cambiar de cámara
         currentYawOffset = 0f;

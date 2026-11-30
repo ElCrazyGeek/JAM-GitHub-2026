@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1808111583211533457}
   - component: {fileID: 5459070181671954536}
   - component: {fileID: 204895963375919164}
+  - component: {fileID: 7204888349853244}
   m_Layer: 3
   m_Name: CarroBase 26
   m_TagString: Untagged
@@ -149,6 +150,38 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7204888349853244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692980969742125806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf06de3996fca084dab530fa036720d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  carSfxGroup: {fileID: 6850513058854505830, guid: 83405524150e90247b46ffc5ac69866f, type: 2}
+  crashChaosGroup: {fileID: -6478211654331176428, guid: 83405524150e90247b46ffc5ac69866f, type: 2}
+  engineLoopClip: {fileID: 8300000, guid: 52974e33bd6d1bb41a221709b92a74f8, type: 3}
+  minEnginePitch: 0.85
+  maxEnginePitch: 1.65
+  engineVolume: 0.312
+  brakeScreechClip: {fileID: 8300000, guid: 60a46be080a221e46ba789cab69ecf45, type: 3}
+  hornClips:
+  - {fileID: 8300000, guid: 0e01c8fffb2cdfd459f221b76ddf0d90, type: 3}
+  - {fileID: 8300000, guid: e8e51955b0d50144c9087161f741baff, type: 3}
+  crashImpactClips:
+  - {fileID: 8300000, guid: 6f09b004b72d03c419f0364e5074f7f9, type: 3}
+  - {fileID: 8300000, guid: 3c884cc3af10a8c418ebee927b4a7c7b, type: 3}
+  fastArgumentClips:
+  - {fileID: 8300000, guid: fe78ed32498550f4bb0011942e2a7b6a, type: 3}
+  - {fileID: 8300000, guid: bd50d22adcd252f4196f5f383dbd4b81, type: 3}
+  argumentPitch: 1.55
+  onomatopoeiaSprites: []
+  onomatopoeiaOffset: {x: 0, y: 4.2, z: 0}
+  onomatopoeiaDuration: 2.5
 --- !u!1 &6298560651932033447
 GameObject:
   m_ObjectHideFlags: 0

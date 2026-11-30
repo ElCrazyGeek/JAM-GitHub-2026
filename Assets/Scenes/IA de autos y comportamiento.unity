@@ -3122,6 +3122,9 @@ MonoBehaviour:
   rotationSmoothness: 25
   followCursorPosition: 1
   dragSensitivity: 0.2
+  aerialSnapshot: {fileID: 8903033417709085175, guid: 83405524150e90247b46ffc5ac69866f, type: 2}
+  streetSnapshot: {fileID: -5923742253993630061, guid: 83405524150e90247b46ffc5ac69866f, type: 2}
+  audioTransitionTime: 0.35
 --- !u!1 &1060094403
 GameObject:
   m_ObjectHideFlags: 0
